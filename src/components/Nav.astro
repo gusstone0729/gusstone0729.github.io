@@ -1,0 +1,20 @@
+---
+interface Props {
+  current?: "home" | "writing";
+}
+
+const { current } = Astro.props;
+---
+
+<div class="nav">
+  <div class="shell flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-4">
+    <a class="nav-link text-[1.05rem] font-[650] tracking-tight" href="/">Gus Stone</a>
+    <nav class="flex flex-wrap gap-x-5 gap-y-1 text-[0.98rem]" aria-label="站点">
+      <a class="nav-link" href="/" aria-current={current === "home" ? "page" : undefined}>记录</a>
+      <a class="nav-link" href="/writing" aria-current={current === "writing" ? "page" : undefined}>写作</a>
+      <a class="nav-link" href="https://github.com/gusstone0729" target="_blank" rel="noreferrer noopener">
+        GitHub<span class="sr-only">（新标签页）</span>
+      </a>
+    </nav>
+  </div>
+</div>

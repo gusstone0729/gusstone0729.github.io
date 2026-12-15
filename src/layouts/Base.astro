@@ -1,0 +1,73 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Gus Stone",
+  description = "思想与生活的个人记录。A personal record of thought and life.",
+} = Astro.props;
+
+const fullTitle = title === "Gus Stone" ? title : `${title} · Gus Stone`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Gus Stone",
+  url: "https://gusstone0729.github.io/",
+  email: "gusstone0729@gmail.com",
+  description: "A personal record of thought and life.",
+  sameAs: [
+    "https://github.com/gusstone0729",
+    "https://github.com/gusstone0729/Theory_of_Information_Abstraction",
+  ],
+};
+---
+
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Gus Stone" />
+    <meta name="theme-color" content="#f4f0e6" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_CN" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,460;0,7..72,650;1,7..72,460&family=Noto+Serif+SC:wght@460;650&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      window.addEventListener("load", function () {
+        window.setTimeout(function () {
+          var root = document.documentElement;
+          if (root.dataset.motion !== "on" && !root.classList.contains("motion-off")) {
+            root.classList.add("motion-off");
+          }
+        }, 2200);
+      });
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳到正文</a>
+    <slot />
+    <script>
+      import { boot } from "../scripts/boot";
+      boot();
+    </script>
+  </body>
+</html>
