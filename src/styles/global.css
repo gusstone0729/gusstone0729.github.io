@@ -518,6 +518,70 @@ body.folio {
   border-top: 1px solid #2c2823;
 }
 
+.manuscript h1,
+.manuscript h2,
+.manuscript h3 {
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.manuscript h1 {
+  margin: 0 0 1.4rem;
+  font-size: clamp(2.1rem, 5vw, 3.3rem);
+}
+
+.manuscript h2 {
+  margin: 2.6rem 0 0.8rem;
+  font-size: 1.55rem;
+}
+
+.manuscript h3 {
+  margin: 1.8rem 0 0.6rem;
+  font-size: 1.2rem;
+}
+
+.manuscript p,
+.manuscript li {
+  font-size: 1.05rem;
+}
+
+.manuscript ul,
+.manuscript ol {
+  margin: 0.8rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.manuscript li + li {
+  margin-top: 0.45rem;
+}
+
+.manuscript hr {
+  margin: 2.2rem 0;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.manuscript blockquote {
+  margin: 1.2rem 0;
+  padding-left: 1rem;
+  border-left: 1px solid var(--color-mark);
+  color: var(--color-muted);
+}
+
+.manuscript strong {
+  font-weight: 650;
+}
+
+.manuscript-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--color-line);
+}
+
 @media (min-width: 900px) {
   .folio-hero {
     grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);

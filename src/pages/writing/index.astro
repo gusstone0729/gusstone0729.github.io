@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { linkedChapterHrefs, listChapters, renderManuscript } from "../../lib/manuscript";
+
+const html = renderManuscript("zh/index.md", "zh");
+const linked = linkedChapterHrefs(html);
+const extra = listChapters("zh").filter((chapter) => !linked.has(chapter.href));
+---
+
+<Base title="目录" description="《信息抽象理论》的中文目录。正文就在这个网站上。">
+  <div class="relative z-10">
+    <Nav locale="zh" current="writing" />
+    <main id="content" tabindex="-1">
+      <div class="shell">
+        <article class="column-wide manuscript pt-16" set:html={html} />
+        {
+          extra.length > 0 && (
+            <section class="column-wide chapter">
+              <div class="rule" />
+              <h2 class="text-[1.35rem] font-[650]">目录里还没列出的文稿</h2>
+              <ul class="mt-6 space-y-3">
+                {extra.map((chapter) => (
+                  <li>
+                    <a class="text-link" href={chapter.href}>
+                      {chapter.id} {chapter.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        <SiteFooter locale="zh" wide />
+      </div>
+    </main>
+  </div>
+</Base>

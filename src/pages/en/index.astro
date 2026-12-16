@@ -2,23 +2,22 @@
 import { ConceptGraph } from "@gusstone/concept-graph";
 import Base from "../../layouts/Base.astro";
 import Nav from "../../components/Nav.astro";
-import ReadmeBody from "../../components/ReadmeBody.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import { readme } from "../../data/readme";
+import { pageBody, readManuscript, readmeOpening, renderManuscript } from "../../lib/manuscript";
 
-const page = readme.en;
+const source = readManuscript("README.en.md");
+const opening = readmeOpening(source);
+const html = pageBody(renderManuscript("README.en.md", "en"), opening.lead);
 ---
 
-<Base lang="en" title={page.title} description={page.description}>
+<Base lang="en" title={opening.title} description={opening.lead}>
   <div class="relative z-10">
     <Nav locale="en" current="home" />
     <main id="content" tabindex="-1">
       <header class="shell home-hero">
         <div>
-          <h1 class="home-title" data-rise>{page.title}</h1>
-          <p class="mt-6 max-w-[36rem] text-[1.08rem]" data-rise>{page.lede}</p>
-          <p class="mt-4 text-muted" data-rise>{page.author}</p>
-          {page.note && <p class="caption mt-8" data-rise>{page.note}</p>}
+          <h1 class="home-title" data-rise>{opening.title}</h1>
+          <p class="mt-6 max-w-[36rem] text-[1.08rem]" data-rise>{opening.lead}</p>
         </div>
         <div class="graph-slot" data-rise>
           <ConceptGraph client:only="react" source="/graph.json" locale="en" variant="space" picks={false} />
@@ -26,12 +25,14 @@ const page = readme.en;
       </header>
 
       <div class="shell">
-        <ReadmeBody page={page} />
+        <article class="column manuscript" set:html={html} />
         <section id="chain" class="chapter scroll-mt-28">
           <div data-reveal>
             <div class="rule" data-rule></div>
-            <h2 class="text-[1.35rem] font-[650]">{page.chainTitle}</h2>
-            <p class="mt-6 max-w-[40rem] text-[1.05rem]">{page.chainBody}</p>
+            <h2 class="text-[1.35rem] font-[650]">The chain</h2>
+            <p class="mt-6 max-w-[40rem] text-[1.05rem]">
+              Each point holds a piece of information, and each line runs from one point to another. Thickness is the relational weight, and color comes from the data. The page currently reads a JSON file on the site. Point the same component at a backend URL later, and it will read that instead.
+            </p>
             <div class="graph-slot graph-slot-flow mt-8">
               <ConceptGraph client:only="react" source="/graph.json" locale="en" variant="flow" />
             </div>

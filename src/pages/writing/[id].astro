@@ -1,0 +1,69 @@
+---
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { listChapters, renderManuscript, type Chapter } from "../../lib/manuscript";
+
+export function getStaticPaths() {
+  const chapters = listChapters("zh");
+  return chapters.map((chapter, index) => ({
+    params: { id: chapter.slug },
+    props: {
+      chapter,
+      prev: chapters[index - 1] ?? null,
+      next: chapters[index + 1] ?? null,
+    },
+  }));
+}
+
+interface Props {
+  chapter: Chapter;
+  prev: Chapter | null;
+  next: Chapter | null;
+}
+
+const { chapter, prev, next } = Astro.props;
+const html = renderManuscript(chapter.file, "zh");
+---
+
+<Base
+  title={chapter.title}
+  description={`${chapter.title}。《信息抽象理论》正文。`}
+  alternate={false}
+>
+  <div class="relative z-10">
+    <Nav locale="zh" current="writing" />
+    <main id="content" tabindex="-1">
+      <div class="shell">
+        <article class="column-wide pt-16">
+          <p>
+            <a class="text-link" href="/writing">目录</a>
+          </p>
+          <h1 class="home-title home-title-zh mt-6">{chapter.id} {chapter.title}</h1>
+          <div class="manuscript mt-10" set:html={html} />
+          <nav class="manuscript-pager" aria-label="前后文">
+            {
+              prev ? (
+                <a class="text-link" href={prev.href}>
+                  上一篇 {prev.title}
+                </a>
+              ) : (
+                <span />
+              )
+            }
+            {
+              next ? (
+                <a class="text-link" href={next.href}>
+                  下一篇 {next.title}
+                </a>
+              ) : (
+                <span />
+              )
+            }
+          </nav>
+        </article>
+        <SiteFooter locale="zh" wide />
+      </div>
+    </main>
+  </div>
+</Base>

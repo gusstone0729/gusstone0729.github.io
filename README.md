@@ -2,7 +2,15 @@
 
 个人网站：https://gusstone0729.github.io
 
-主页呈现 [《信息抽象理论》](https://github.com/gusstone0729/Theory_of_Information_Abstraction) 的 README。中文在 `/`，英文在 `/en`，两套正文不混在同一页里。目录分别在 `/writing` 和 `/en/writing`。
+主页和目录上的文字来自 [《信息抽象理论》](https://github.com/gusstone0729/Theory_of_Information_Abstraction)。中文在 `/`，英文在 `/en`。章节正文在 `/writing`，阅读不再跳到 GitHub。
+
+文稿副本在 `content/theory`。理论仓库改完之后：
+
+```bash
+npm run sync:theory
+```
+
+然后再部署，网站上的文字就会跟上。
 
 作品集在 `/portfolio`，只有中文。入口要口令，当前口令写在 `src/data/gate.ts`。站点是静态的，这把锁只能挡住随手打开。
 
