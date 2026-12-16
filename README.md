@@ -2,9 +2,11 @@
 
 个人网站：https://gusstone0729.github.io
 
-A personal record of thought and life.
+主页呈现 [《信息抽象理论》](https://github.com/gusstone0729/Theory_of_Information_Abstraction) 的 README。中文在 `/`，英文在 `/en`，两套正文不混在同一页里。目录分别在 `/writing` 和 `/en/writing`。
 
-站点用 Astro 和 TypeScript 写成，样式是 Tailwind CSS。开场的概念网络用 Three.js 绘制，滚动动画用 GSAP。正文仍是原来的个人记录；《信息抽象理论》的章节留在 [理论仓库](https://github.com/gusstone0729/Theory_of_Information_Abstraction)，这个站只做目录。
+作品集在 `/portfolio`，只有中文。入口要口令，当前口令写在 `src/data/gate.ts`。站点是静态的，这把锁只能挡住随手打开。
+
+网链组件在 `packages/concept-graph`。平面图用 xyflow，立体图用 Three.js，读的是同一份 `public/graph.json`。换后端时，把组件的 `source` 改成接口地址，JSON 形状保持不变。说明见该目录下的 README。
 
 ## 本地
 
@@ -19,10 +21,4 @@ npm run dev
 
 ## 发布
 
-GitHub Pages 需要改成用 Actions 构建，而不是直接发布 `main` 根目录。
-
-1. 合并到 `main`。
-2. 打开仓库 Settings → Pages → Build and deployment，Source 选 **GitHub Actions**。
-3. 如果 Deploy 那次没有成功，到 Actions 里重新运行 “Deploy to GitHub Pages”。
-
-在改掉这个设置之前，Pages 仍会去找根目录的 `index.html`。合并之后、改设置之前，线上会暂时打不开。
+GitHub Pages 用 Actions 构建。合并到 `main` 后会部署。

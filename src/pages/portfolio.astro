@@ -1,0 +1,117 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import { folioStack, folioWorks } from "../data/folio";
+import { gatePassword } from "../data/gate";
+---
+
+<Base
+  title="作品集"
+  description="Gus Stone 的作品集。视觉用 Adobe、Blender 和 Figma，程序用 Python。"
+  theme="folio"
+  noindex
+>
+  <div class="relative z-10">
+    <Nav locale="zh" current="folio" tone="dark" />
+    <main id="content" tabindex="-1">
+      <section class="shell folio-gate" id="folio-gate">
+        <p class="folio-kicker">作品集</p>
+        <h1 class="folio-name">请进</h1>
+        <p class="folio-lead">这一页给认识的人。先输入口令。</p>
+        <form class="folio-form" id="folio-form">
+          <label class="sr-only" for="folio-pass">口令</label>
+          <input id="folio-pass" name="password" type="password" autocomplete="current-password" placeholder="口令" required />
+          <button type="submit">进入</button>
+        </form>
+        <p class="folio-error" id="folio-error" hidden>口令不对。</p>
+        <p class="folio-note">
+          这把锁只挡住随手点开。页面是静态的，读得到网页文件的人仍能看到里面的文字，所以这里不放必须保密的内容。
+        </p>
+        <p class="mt-8"><a class="folio-back" href="/">返回理论</a></p>
+      </section>
+
+      <div id="folio-body" hidden>
+        <header class="shell folio-hero">
+          <div>
+            <p class="folio-kicker" data-rise>作品集</p>
+            <h1 class="folio-name" data-rise>Gus Stone</h1>
+            <p class="folio-role" data-rise>设计师，也写程序。</p>
+            <p class="folio-lead" data-rise>
+              视觉和界面用 Adobe、Blender、Figma。程序是 Python，目前在初、中级。两边放在一起做。
+            </p>
+            <p class="mt-8" data-rise>
+              <a class="folio-back" href="mailto:gusstone0729@gmail.com">gusstone0729@gmail.com</a>
+            </p>
+          </div>
+          <figure class="folio-portrait" data-rise>
+            <div class="folio-frame">
+              <img src="/folio/portrait.jpg" width="864" height="1152" alt="占位肖像，不是本人照片" />
+            </div>
+            <figcaption>肖像是占位，之后换成你的照片。</figcaption>
+          </figure>
+        </header>
+
+        <section class="shell folio-stack" aria-label="技术栈">
+          <h2 class="sr-only">技术栈</h2>
+          <ul>
+            {folioStack.map((name) => <li>{name}</li>)}
+          </ul>
+          <p>设计是本行。程序在初、中级，用来把稿子做成能跑的东西。</p>
+        </section>
+
+        <section class="shell folio-works" aria-labelledby="works-title">
+          <div class="folio-works-head">
+            <h2 id="works-title">作品</h2>
+            <p>下面四件是版式占位，之后换成你的作品。</p>
+          </div>
+          <ol>
+            {
+              folioWorks.map((work) => (
+                <li>
+                  <span>{work.index}</span>
+                  <div>
+                    <h3>{work.title}</h3>
+                    <p class="folio-tool">{work.tool}</p>
+                    <p>{work.summary}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+
+        <footer class="shell folio-foot">
+          <a class="folio-back" href="/">返回理论</a>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script define:vars={{ gatePassword }}>
+    const gate = document.getElementById("folio-gate");
+    const body = document.getElementById("folio-body");
+    const form = document.getElementById("folio-form");
+    const input = document.getElementById("folio-pass");
+    const error = document.getElementById("folio-error");
+    const key = "gs-folio";
+
+    function openFolio() {
+      if (!gate || !body) return;
+      gate.hidden = true;
+      body.hidden = false;
+    }
+
+    if (sessionStorage.getItem(key) === "1") openFolio();
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!(input instanceof HTMLInputElement)) return;
+      if (input.value === gatePassword) {
+        sessionStorage.setItem(key, "1");
+        openFolio();
+        return;
+      }
+      if (error) error.hidden = false;
+      input.select();
+    });
+  </script>
+</Base>

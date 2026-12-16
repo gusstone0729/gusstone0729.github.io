@@ -1,0 +1,151 @@
+{
+  "nodes": [
+    {
+      "id": "abstraction",
+      "label": { "zh": "基础抽象", "en": "Basic Abstraction" },
+      "summary": {
+        "zh": "人从所接受的信息总和之中抽起一部分、留下一部分，并将这些概念连接起来保存。",
+        "en": "From the totality of information received, one draws out and retains concepts, forming a web of concepts."
+      },
+      "fields": [
+        {
+          "label": { "zh": "章节", "en": "Chapter" },
+          "value": { "zh": "理论基础", "en": "Foundations" }
+        }
+      ],
+      "position": { "x": 0, "y": 0, "z": 0 }
+    },
+    {
+      "id": "concept",
+      "label": { "zh": "概念结构", "en": "The Structure of a Concept" },
+      "summary": {
+        "zh": "概念是信息节点与关系权重构成的总合。二者单独存在无意义，所以基础单位仍是概念。",
+        "en": "A concept consists of information nodes and relational weights. Neither can exist alone, so the basic unit remains the concept."
+      },
+      "fields": [
+        {
+          "label": { "zh": "章节", "en": "Chapter" },
+          "value": { "zh": "理论基础", "en": "Foundations" }
+        }
+      ],
+      "position": { "x": 2.2, "y": 0.15, "z": 0.7 }
+    },
+    {
+      "id": "causality",
+      "label": { "zh": "关联与因果", "en": "Association and Causality" },
+      "summary": {
+        "zh": "抽取时节点已带有关系；每个关系权重都应有方向，方向所表示的就是因果。",
+        "en": "Every relational weight has a direction. The cause comes first, then the effect."
+      },
+      "fields": [
+        {
+          "label": { "zh": "章节", "en": "Chapter" },
+          "value": { "zh": "理论基础", "en": "Foundations" }
+        }
+      ],
+      "position": { "x": 4.4, "y": 0.35, "z": -0.45 }
+    },
+    {
+      "id": "memory",
+      "label": { "zh": "记忆结构", "en": "The Structure of Memory" },
+      "summary": {
+        "zh": "记忆保存的是网链结构；这条结构会增多，也容易因干扰而改变。",
+        "en": "A complete understanding of a thing or event is a chain that can grow, and that can also become fragile."
+      },
+      "fields": [
+        {
+          "label": { "zh": "章节", "en": "Chapter" },
+          "value": { "zh": "理论基础", "en": "Foundations" }
+        }
+      ],
+      "position": { "x": 6.3, "y": 1.7, "z": 0.55 }
+    },
+    {
+      "id": "complex",
+      "label": { "zh": "复杂的抽象", "en": "Complex Abstraction" },
+      "summary": {
+        "zh": "用已相信的概念去匹配和抓取，完成一次抽取；匹配不上则降低权重，或新建概念。",
+        "en": "Match and grasp with concepts already believed. When nothing matches, lower the weight or make a new concept."
+      },
+      "fields": [
+        {
+          "label": { "zh": "章节", "en": "Chapter" },
+          "value": { "zh": "核心方法", "en": "Methods of Operation" }
+        }
+      ],
+      "position": { "x": 0.15, "y": 2.3, "z": 0.85 }
+    },
+    {
+      "id": "naming",
+      "label": { "zh": "命名与隔离", "en": "Naming and Isolation" },
+      "summary": {
+        "zh": "命名给概念加上边界，隔离出可单独处理的单位，以便看清和传递。",
+        "en": "Naming puts a boundary on a concept and isolates a unit that can be handled, seen, and passed on."
+      },
+      "fields": [
+        {
+          "label": { "zh": "章节", "en": "Chapter" },
+          "value": { "zh": "核心方法", "en": "Methods of Operation" }
+        }
+      ],
+      "position": { "x": 2.35, "y": 2.45, "z": -0.6 }
+    },
+    {
+      "id": "goal",
+      "label": { "zh": "动态目标", "en": "Dynamic Goals" },
+      "summary": {
+        "zh": "抽象必须有目的；常通过转换间接目标去达成，并以相信判断是否达成。",
+        "en": "Abstraction needs a purpose. Indirect goals are often converted until belief judges that the purpose is met."
+      },
+      "fields": [
+        {
+          "label": { "zh": "章节", "en": "Chapter" },
+          "value": { "zh": "核心方法", "en": "Methods of Operation" }
+        }
+      ],
+      "position": { "x": 0.4, "y": 4.35, "z": 0.25 }
+    },
+    {
+      "id": "transform",
+      "label": { "zh": "因果转化", "en": "Causal Transformation" },
+      "summary": {
+        "zh": "在网链上拆开、合并并替换关系，把已有因果转化成能达成目标的新结构。",
+        "en": "Split, merge, and replace relations on the chain, turning existing causes into a structure that can meet the goal."
+      },
+      "fields": [
+        {
+          "label": { "zh": "章节", "en": "Chapter" },
+          "value": { "zh": "核心方法", "en": "Methods of Operation" }
+        }
+      ],
+      "position": { "x": 2.7, "y": 4.5, "z": -0.35 }
+    },
+    {
+      "id": "belief",
+      "label": { "zh": "相信的力量", "en": "The Power of Belief" },
+      "summary": {
+        "zh": "相信是关系权重的强弱，既是行动的抓手，也是结构运行的动力，并可通过因果转化传递。",
+        "en": "Belief is the strength of a relational weight. It grips action, drives the structure, and can be passed on by causal transformation."
+      },
+      "fields": [
+        {
+          "label": { "zh": "章节", "en": "Chapter" },
+          "value": { "zh": "核心方法", "en": "Methods of Operation" }
+        }
+      ],
+      "position": { "x": 4.9, "y": 3.7, "z": 0.75 }
+    }
+  ],
+  "edges": [
+    { "id": "abstraction-concept", "source": "abstraction", "target": "concept", "weight": 5, "color": "#1c1915" },
+    { "id": "concept-causality", "source": "concept", "target": "causality", "weight": 4, "color": "#1c1915" },
+    { "id": "causality-memory", "source": "causality", "target": "memory", "weight": 2.5, "color": "#5e584e" },
+    { "id": "abstraction-complex", "source": "abstraction", "target": "complex", "weight": 6, "color": "#7a2f24" },
+    { "id": "complex-naming", "source": "complex", "target": "naming", "weight": 3.5, "color": "#7a2f24" },
+    { "id": "naming-goal", "source": "naming", "target": "goal", "weight": 2, "color": "#5e584e" },
+    { "id": "goal-transform", "source": "goal", "target": "transform", "weight": 4, "color": "#7a2f24" },
+    { "id": "transform-belief", "source": "transform", "target": "belief", "weight": 5.5, "color": "#7a2f24" },
+    { "id": "belief-memory", "source": "belief", "target": "memory", "weight": 3, "color": "#1c1915" },
+    { "id": "belief-concept", "source": "belief", "target": "concept", "weight": 1.5, "color": "#5e584e" }
+  ]
+}

@@ -1,0 +1,44 @@
+---
+import { ConceptGraph } from "@gusstone/concept-graph";
+import Base from "../../layouts/Base.astro";
+import Nav from "../../components/Nav.astro";
+import ReadmeBody from "../../components/ReadmeBody.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { readme } from "../../data/readme";
+
+const page = readme.en;
+---
+
+<Base lang="en" title={page.title} description={page.description}>
+  <div class="relative z-10">
+    <Nav locale="en" current="home" />
+    <main id="content" tabindex="-1">
+      <header class="shell home-hero">
+        <div>
+          <h1 class="home-title" data-rise>{page.title}</h1>
+          <p class="mt-6 max-w-[36rem] text-[1.08rem]" data-rise>{page.lede}</p>
+          <p class="mt-4 text-muted" data-rise>{page.author}</p>
+          {page.note && <p class="caption mt-8" data-rise>{page.note}</p>}
+        </div>
+        <div class="graph-slot" data-rise>
+          <ConceptGraph client:only="react" source="/graph.json" locale="en" variant="space" picks={false} />
+        </div>
+      </header>
+
+      <div class="shell">
+        <ReadmeBody page={page} />
+        <section id="chain" class="chapter scroll-mt-28">
+          <div data-reveal>
+            <div class="rule" data-rule></div>
+            <h2 class="text-[1.35rem] font-[650]">{page.chainTitle}</h2>
+            <p class="mt-6 max-w-[40rem] text-[1.05rem]">{page.chainBody}</p>
+            <div class="graph-slot graph-slot-flow mt-8">
+              <ConceptGraph client:only="react" source="/graph.json" locale="en" variant="flow" />
+            </div>
+          </div>
+        </section>
+        <SiteFooter locale="en" />
+      </div>
+    </main>
+  </div>
+</Base>

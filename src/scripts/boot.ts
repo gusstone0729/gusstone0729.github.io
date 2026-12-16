@@ -1,51 +1,14 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { ThoughtField } from "./thought-field";
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Bridge = {
-  field: ThoughtField | null;
-  progress: number;
-};
-
 export function boot(): void {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const bridge: Bridge = { field: null, progress: 0 };
+  if (reduce) return;
 
-  if (!reduce) {
-    document.documentElement.dataset.motion = "on";
-    mountMotion(bridge);
-  }
+  document.documentElement.dataset.motion = "on";
 
-  const canvas = document.querySelector<HTMLCanvasElement>("[data-thought]");
-  if (!canvas) return;
-
-  void import("./thought-field")
-    .then(({ mountThoughtField }) => {
-      const field = mountThoughtField(canvas, { motion: !reduce });
-      bridge.field = field;
-      field.setProgress(bridge.progress);
-      watchCanvas(canvas, field, reduce);
-      if (window.matchMedia("(pointer: fine)").matches && !reduce) {
-        window.addEventListener(
-          "pointermove",
-          (event) => {
-            const x = (event.clientX / window.innerWidth) * 2 - 1;
-            const y = -((event.clientY / window.innerHeight) * 2 - 1);
-            field.setPointer(x, y);
-          },
-          { passive: true },
-        );
-      }
-    })
-    .catch((error: unknown) => {
-      console.error(error);
-      canvas.hidden = true;
-    });
-}
-
-function mountMotion(bridge: Bridge): void {
   try {
     ScrollTrigger.config({ ignoreMobileResize: true });
     gsap.context(() => {
@@ -97,36 +60,6 @@ function mountMotion(bridge: Bridge): void {
           },
         );
       });
-
-      ScrollTrigger.create({
-        start: 0,
-        end: "max",
-        scrub: 0.5,
-        onUpdate: (self) => {
-          bridge.progress = self.progress;
-          bridge.field?.setProgress(self.progress);
-        },
-      });
-
-      const fixed = document.querySelector<HTMLElement>("[data-pin='fixed']");
-      const record = document.querySelector("#record");
-      if (fixed && record) {
-        gsap.to(fixed, {
-          opacity: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: record,
-            start: "top 78%",
-            end: "top 28%",
-            scrub: true,
-            onUpdate: (self) => {
-              bridge.field?.setRunning(1 - self.progress > 0.05);
-            },
-            onLeave: () => bridge.field?.setRunning(false),
-            onEnterBack: () => bridge.field?.setRunning(true),
-          },
-        });
-      }
     }, document.body);
 
     void document.fonts.ready.then(() => {
@@ -136,12 +69,4 @@ function mountMotion(bridge: Bridge): void {
     console.error(error);
     document.documentElement.classList.add("motion-off");
   }
-}
-
-function watchCanvas(canvas: HTMLCanvasElement, field: ThoughtField, reduce: boolean): void {
-  if (reduce || canvas.dataset.pin !== "flow") return;
-  const observer = new IntersectionObserver(([entry]) => {
-    field.setRunning(entry?.isIntersecting ?? false);
-  });
-  observer.observe(canvas);
 }

@@ -1,78 +1,42 @@
 ---
+import { ConceptGraph } from "@gusstone/concept-graph";
 import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
+import ReadmeBody from "../components/ReadmeBody.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import { aims, tocZh } from "../data/theory";
+import { readme } from "../data/readme";
+
+const page = readme.zh;
 ---
 
-<Base>
-  <canvas class="thought thought-fixed" data-thought data-pin="fixed" aria-hidden="true"></canvas>
+<Base title={page.title} description={page.description}>
   <div class="relative z-10">
-    <Nav current="home" />
+    <Nav locale="zh" current="home" />
     <main id="content" tabindex="-1">
-      <header class="shell flex min-h-[calc(100svh-4.25rem)] items-end pb-16 md:items-center md:pb-0">
-        <div class="column">
-          <p class="label" data-rise>A personal record <br class="md:hidden" />of thought and life</p>
-          <h1 class="display mt-5" data-rise>Gus Stone</h1>
-          <p class="mt-5 text-[1.2rem]" data-rise>思想与生活的个人记录</p>
-          <p class="caption mt-10" data-rise>点是概念，线是关系。<span class="whitespace-nowrap">五个更深的点，对应五种方法。</span></p>
-          <p class="scroll-hint mt-12" data-rise>
-            <span>向下</span>
-            <span class="scroll-hint-line" aria-hidden="true"></span>
-          </p>
+      <header class="shell home-hero">
+        <div>
+          <h1 class="home-title home-title-zh" data-rise>{page.title}</h1>
+          <p class="mt-6 max-w-[36rem] text-[1.08rem]" data-rise>{page.lede}</p>
+          <p class="mt-4 text-muted" data-rise>{page.author}</p>
+        </div>
+        <div class="graph-slot" data-rise>
+          <ConceptGraph client:only="react" source="/graph.json" locale="zh" variant="space" picks={false} />
         </div>
       </header>
 
       <div class="shell">
-        <article class="column">
-          <section id="sentence" class="chapter scroll-mt-28">
-            <div data-reveal>
-              <div class="rule" data-rule></div>
-              <h2 class="label">Sentence</h2>
-              <blockquote class="pull mt-6">
-                <p>The brain is always abstractly trying to translate what the body feels.</p>
-              </blockquote>
-              <p class="mt-6 text-[1.06rem]">感受先到，语言后到。公开的写作，是在做这件事。</p>
+        <ReadmeBody page={page} />
+        <section id="chain" class="chapter scroll-mt-28">
+          <div data-reveal>
+            <div class="rule" data-rule></div>
+            <h2 class="text-[1.35rem] font-[650]">{page.chainTitle}</h2>
+            <p class="mt-6 max-w-[40rem] text-[1.05rem]">{page.chainBody}</p>
+            <div class="graph-slot graph-slot-flow mt-8">
+              <ConceptGraph client:only="react" source="/graph.json" locale="zh" variant="flow" />
             </div>
-          </section>
-
-          <section id="record" class="chapter scroll-mt-28">
-            <div data-reveal>
-              <div class="rule" data-rule></div>
-              <h2 class="label">Record</h2>
-              <p class="mt-6 text-[1.06rem]">
-                站点上现在有两样东西：还没写开的生活记录，和已经公开的理论。<span class="whitespace-nowrap">生活以后再补</span>，先把写作放在明处。
-              </p>
-            </div>
-          </section>
-
-          <section id="theory" class="chapter scroll-mt-28">
-            <div data-reveal>
-              <div class="rule" data-rule></div>
-              <h2 class="label">Theory</h2>
-              <p class="mt-6 text-[1.06rem]">
-                《信息抽象理论》介于哲学、神经网络与人工智能之间，供免费阅读。它想做<span class="whitespace-nowrap">三件事</span>。
-              </p>
-              <ol class="mt-8 divide-y divide-line border-y border-line">
-                {
-                  aims.map((aim, index) => (
-                    <li class="grid grid-cols-[2.75rem_1fr] gap-4 py-5">
-                      <span class="text-mark">{String(index + 1).padStart(2, "0")}</span>
-                      <p>{aim}</p>
-                    </li>
-                  ))
-                }
-              </ol>
-              <p class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-                <a class="text-link" href="/writing">阅读目录</a>
-                <a class="text-link" href={tocZh} target="_blank" rel="noreferrer noopener">
-                  在 GitHub 上读原文<span class="sr-only">（新标签页）</span>
-                </a>
-              </p>
-            </div>
-          </section>
-        </article>
-        <SiteFooter />
+          </div>
+        </section>
+        <SiteFooter locale="zh" />
       </div>
     </main>
   </div>
