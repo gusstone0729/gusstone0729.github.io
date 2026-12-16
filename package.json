@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "sync:theory": "node scripts/sync-theory.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },
@@ -19,15 +20,16 @@
     "@xyflow/react": "^12.10.0",
     "astro": "^7.5.1",
     "gsap": "^3.15.1",
+    "marked": "^18.4.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "@tailwindcss/vite": "^4.3.5",
     "@types/three": "^0.187.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"

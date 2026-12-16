@@ -1,0 +1,24 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Nav from "../../../components/Nav.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import { renderManuscript } from "../../../lib/manuscript";
+
+const html = renderManuscript("en/index.md", "en");
+---
+
+<Base
+  lang="en"
+  title="Contents"
+  description="The English table of contents for Theory of Information Abstraction. Chapter texts are still being translated."
+>
+  <div class="relative z-10">
+    <Nav locale="en" current="writing" />
+    <main id="content" tabindex="-1">
+      <div class="shell">
+        <article class="column-wide manuscript pt-16" set:html={html} />
+        <SiteFooter locale="en" wide />
+      </div>
+    </main>
+  </div>
+</Base>

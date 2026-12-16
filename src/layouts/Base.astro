@@ -7,6 +7,7 @@ interface Props {
   lang?: "zh-Hans" | "en";
   theme?: "paper" | "folio";
   noindex?: boolean;
+  alternate?: boolean;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   lang = "zh-Hans",
   theme = "paper",
   noindex = false,
+  alternate = true,
 } = Astro.props;
 
 const fullTitle = title === "Gus Stone" ? title : `${title} · Gus Stone`;
@@ -50,7 +52,7 @@ const jsonLd = {
     <meta name="theme-color" content={theme === "folio" ? "#12110f" : "#f4f0e6"} />
     <link rel="canonical" href={canonical} />
     {
-      theme !== "folio" && (
+      alternate && theme !== "folio" && (
         <link
           rel="alternate"
           hreflang={lang === "zh-Hans" ? "en" : "zh-Hans"}
