@@ -4,21 +4,20 @@ import Nav from "../components/Nav.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 ---
 
-<Base title="这页不在记录里" description="没有找到这一页。">
+<Base title="没有这一页" description="没有找到这一页。">
   <div class="relative z-10">
-    <Nav />
+    <Nav locale="zh" />
     <main id="content" tabindex="-1">
       <div class="shell flex min-h-[calc(100svh-4.25rem)] items-center">
         <div class="column">
-          <p class="label" data-rise>Missing</p>
-          <h1 class="display display-zh mt-5" data-rise>这页不在记录里</h1>
+          <h1 class="home-title home-title-zh" data-rise>没有这一页</h1>
           <p class="mt-8">
-            <a class="text-link" href="/">回到开头</a>
+            <a class="text-link" href="/">回到理论</a>
           </p>
         </div>
       </div>
       <div class="shell">
-        <SiteFooter />
+        <SiteFooter locale="zh" />
       </div>
     </main>
   </div>
