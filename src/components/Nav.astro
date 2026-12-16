@@ -15,8 +15,12 @@ const languageHref = path === writing || path === otherWriting ? otherWriting : 
 ---
 
 <div class:list={["nav", tone === "dark" && "nav-dark"]}>
-  <div class="shell flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 py-4">
-    <a class="nav-link text-[1.05rem] font-[650] tracking-tight" href={home}>Gus Stone</a>
+  <div class="shell flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
+    <a class="brand nav-link" href="/portfolio" aria-current={current === "folio" ? "page" : undefined}>
+      <img class="brand-mark" src="/mark.png" alt="" width="32" height="32" />
+      Gus Stone
+      <span class="sr-only">{locale === "zh" ? "，作品集" : ", portfolio"}</span>
+    </a>
     <nav class="flex flex-wrap gap-x-5 gap-y-1 text-[0.98rem]" aria-label={locale === "zh" ? "站点" : "Site"}>
       <a class="nav-link" href={home} aria-current={current === "home" ? "page" : undefined}>
         {locale === "zh" ? "理论" : "Theory"}
@@ -24,13 +28,6 @@ const languageHref = path === writing || path === otherWriting ? otherWriting : 
       <a class="nav-link" href={writing} aria-current={current === "writing" ? "page" : undefined}>
         {locale === "zh" ? "目录" : "Contents"}
       </a>
-      {
-        locale === "zh" && (
-          <a class="nav-link" href="/portfolio" aria-current={current === "folio" ? "page" : undefined}>
-            作品集
-          </a>
-        )
-      }
       <a class="nav-link" href={languageHref}>{locale === "zh" ? "English" : "中文"}</a>
       <a class="nav-link" href="https://github.com/gusstone0729" target="_blank" rel="noreferrer noopener">
         GitHub<span class="sr-only">{locale === "zh" ? "（新标签页）" : " (opens in a new tab)"}</span>
