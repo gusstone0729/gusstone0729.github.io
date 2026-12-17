@@ -52,10 +52,12 @@ export function ConceptFlow({
   data,
   locale,
   picks = true,
+  detail = true,
 }: {
   data: ConceptGraphData;
   locale: Locale;
   picks?: boolean;
+  detail?: boolean;
 }) {
   const [selected, setSelected] = useState(data.nodes[0]?.id ?? "");
   const copy = ui[locale];
@@ -102,7 +104,7 @@ export function ConceptFlow({
 
   return (
     <div className="cg-shell">
-      <p className="cg-hint">{copy.flow}</p>
+      <p className="cg-hint">{detail ? copy.flow : copy.move}</p>
       <div className="cg-flow">
         <ReactFlow
           nodes={nodes}
@@ -120,7 +122,7 @@ export function ConceptFlow({
           <Controls showInteractive={false} />
         </ReactFlow>
       </div>
-      <Detail data={data} locale={locale} selected={node.id} onSelect={setSelected} picks={picks} />
+      {detail ? <Detail data={data} locale={locale} selected={node.id} onSelect={setSelected} picks={picks} /> : null}
     </div>
   );
 }

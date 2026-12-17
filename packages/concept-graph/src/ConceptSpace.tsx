@@ -12,10 +12,12 @@ export function ConceptSpace({
   data,
   locale,
   picks = true,
+  detail = true,
 }: {
   data: ConceptGraphData;
   locale: Locale;
   picks?: boolean;
+  detail?: boolean;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(data.nodes[0]?.id ?? "");
@@ -178,9 +180,9 @@ export function ConceptSpace({
 
   return (
     <div className="cg-shell">
-      <p className="cg-hint">{copy.drag}</p>
+      <p className="cg-hint">{detail ? copy.drag : copy.spin}</p>
       <div className="cg-stage" ref={hostRef} aria-hidden="true" />
-      <Detail data={data} locale={locale} selected={selected} onSelect={setSelected} picks={picks} />
+      {detail ? <Detail data={data} locale={locale} selected={selected} onSelect={setSelected} picks={picks} /> : null}
     </div>
   );
 }

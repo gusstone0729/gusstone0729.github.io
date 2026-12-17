@@ -16,6 +16,8 @@ export const ui = {
     from: "来自",
     empty: "还没有点。",
     drag: "拖动可以转动。点一个点，读里面的信息。",
+    spin: "拖动可以转动。",
+    move: "拖动可以移动画面，滚轮可以缩放。",
     flow: "拖动可以移动画面，滚轮可以缩放。点一个点，读里面的信息。",
   },
   en: {
@@ -29,6 +31,8 @@ export const ui = {
     from: "From",
     empty: "There are no points yet.",
     drag: "Drag to turn it. Choose a point to read what it holds.",
+    spin: "Drag to turn it.",
+    move: "Drag to move the view, scroll to zoom.",
     flow: "Drag to move the view, scroll to zoom. Choose a point to read what it holds.",
   },
 } as const;
