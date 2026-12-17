@@ -17,10 +17,22 @@ import { gatePassword } from "../data/gate";
       <section class="shell folio-gate" id="folio-gate">
         <p class="folio-kicker">作品集</p>
         <h1 class="folio-name">请进</h1>
-        <p class="folio-lead">请输入我的姓名</p>
+        <p class="folio-lead">请输入我的姓名拼音</p>
         <form class="folio-form" id="folio-form">
-          <label class="sr-only" for="folio-pass">请输入我的姓名</label>
-          <input id="folio-pass" name="password" type="password" autocomplete="off" placeholder="请输入我的姓名" required />
+          <label class="sr-only" for="folio-pass">请输入我的姓名拼音</label>
+          <input
+            id="folio-pass"
+            name="password"
+            type="password"
+            lang="en"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="请输入我的姓名拼音"
+            required
+          />
           <button type="submit">进入</button>
         </form>
         <p class="folio-error" id="folio-error" hidden>姓名不对。</p>
@@ -105,7 +117,7 @@ import { gatePassword } from "../data/gate";
     form?.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!(input instanceof HTMLInputElement)) return;
-      if (input.value === gatePassword) {
+      if (input.value.trim().toLowerCase() === gatePassword) {
         sessionStorage.setItem(key, "1");
         openFolio();
         return;
