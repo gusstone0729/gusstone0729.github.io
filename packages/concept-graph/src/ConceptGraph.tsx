@@ -11,11 +11,13 @@ export function ConceptGraph({
   locale,
   variant,
   picks = true,
+  detail = true,
 }: {
   source: string | ConceptGraphData;
   locale: Locale;
   variant: GraphVariant;
   picks?: boolean;
+  detail?: boolean;
 }) {
   const [data, setData] = useState<ConceptGraphData | null>(typeof source === "string" ? null : source);
   const [failed, setFailed] = useState(false);
@@ -46,8 +48,8 @@ export function ConceptGraph({
   if (failed) return <p className="cg-status">{copy.error}</p>;
   if (!data) return <p className="cg-status">{copy.loading}</p>;
   return variant === "flow" ? (
-    <ConceptFlow data={data} locale={locale} picks={picks} />
+    <ConceptFlow data={data} locale={locale} picks={picks} detail={detail} />
   ) : (
-    <ConceptSpace data={data} locale={locale} picks={picks} />
+    <ConceptSpace data={data} locale={locale} picks={picks} detail={detail} />
   );
 }

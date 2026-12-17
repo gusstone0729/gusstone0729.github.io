@@ -75,14 +75,35 @@ function siteHref(href: string, fromFile: string, locale: ManuscriptLocale): str
   return href;
 }
 
-export function renderManuscript(rel: string, locale: ManuscriptLocale): string {
-  const html = marked.parse(readManuscript(rel), { async: false }) as string;
+export function renderMarkdown(markdown: string, fromFile: string, locale: ManuscriptLocale): string {
+  const html = marked.parse(markdown, { async: false }) as string;
   return html.replace(/<a href="([^"]+)"/g, (_match, href: string) => {
-    const next = siteHref(href, rel, locale);
+    const next = siteHref(href, fromFile, locale);
     const external = /^https?:/i.test(next);
     const extra = external ? ' target="_blank" rel="noreferrer noopener"' : "";
     return `<a class="text-link" href="${next}"${extra}`;
   });
+}
+
+export function renderManuscript(rel: string, locale: ManuscriptLocale): string {
+  return renderMarkdown(readManuscript(rel), rel, locale);
+}
+
+export function homeManuscript(markdown: string): string {
+  const afterAuthor = markdown.replace(/^[\s\S]*?\n(?:作者：|Author:)[^\n]*\n+/, "");
+  const lines = afterAuthor.split("\n");
+  const heading = lines.findIndex((line) => /^## (?:阅读入口|Where to start reading)\s*$/.test(line));
+  if (heading === -1) return afterAuthor.trim();
+  let from = heading;
+  while (from > 0 && lines[from - 1].trim() === "") from -= 1;
+  if (from > 0 && lines[from - 1].trim() === "---") {
+    from -= 1;
+    while (from > 0 && lines[from - 1].trim() === "") from -= 1;
+  }
+  let to = heading + 1;
+  while (to < lines.length && !/^## /.test(lines[to])) to += 1;
+  const kept = [...lines.slice(0, from), "", ...lines.slice(to)];
+  return kept.join("\n").trim() + "\n";
 }
 
 export function readmeOpening(markdown: string): { title: string; lead: string } {
@@ -96,7 +117,7 @@ export function pageBody(html: string, lead: string): string {
   const withoutTitle = html.replace(/<h1>[\s\S]*?<\/h1>/, "");
   const target = lead.replace(/\s+/g, "");
   let dropped = false;
-  return withoutTitle.replace(/<p>[\s\S]*?<\/p>/g, (paragraph) => {
+  const withoutLead = withoutTitle.replace(/<p>[\s\S]*?<\/p>/g, (paragraph) => {
     const text = paragraph.replace(/<[^>]+>/g, "").replace(/\s+/g, "");
     if (!dropped && text === target) {
       dropped = true;
@@ -104,6 +125,7 @@ export function pageBody(html: string, lead: string): string {
     }
     return paragraph;
   });
+  return withoutLead.replace(/^\s*(?:<hr\s*\/?>\s*)+/, "");
 }
 
 export function linkedChapterHrefs(html: string): Set<string> {
