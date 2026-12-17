@@ -17,13 +17,13 @@ import { gatePassword } from "../data/gate";
       <section class="shell folio-gate" id="folio-gate">
         <p class="folio-kicker">作品集</p>
         <h1 class="folio-name">请进</h1>
-        <p class="folio-lead">这一页给认识的人。先输入口令。</p>
+        <p class="folio-lead">请输入我的姓名</p>
         <form class="folio-form" id="folio-form">
-          <label class="sr-only" for="folio-pass">口令</label>
-          <input id="folio-pass" name="password" type="password" autocomplete="current-password" placeholder="口令" required />
+          <label class="sr-only" for="folio-pass">请输入我的姓名</label>
+          <input id="folio-pass" name="password" type="password" autocomplete="off" placeholder="请输入我的姓名" required />
           <button type="submit">进入</button>
         </form>
-        <p class="folio-error" id="folio-error" hidden>口令不对。</p>
+        <p class="folio-error" id="folio-error" hidden>姓名不对。</p>
         <p class="folio-note">
           这把锁只挡住随手点开。页面是静态的，读得到网页文件的人仍能看到里面的文字，所以这里不放必须保密的内容。
         </p>
