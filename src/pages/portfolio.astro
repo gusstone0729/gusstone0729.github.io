@@ -1,13 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
-import { folioStack, folioWorks } from "../data/folio";
+import ToolBench from "../components/ToolBench.astro";
+import { folioWorks } from "../data/folio";
 import { gatePassword } from "../data/gate";
 ---
 
 <Base
   title="作品集"
-  description="Gus Stone 的作品集。视觉用 Adobe、Blender 和 Figma，程序用 Python。"
+  description="Gus Stone 的作品集。设计、影像、程序和人工智能分开放。"
   theme="folio"
   noindex
 >
@@ -49,7 +50,7 @@ import { gatePassword } from "../data/gate";
             <h1 class="folio-name" data-rise>Gus Stone</h1>
             <p class="folio-role" data-rise>设计师，也写程序。</p>
             <p class="folio-lead" data-rise>
-              视觉和界面用 Adobe、Blender、Figma。程序是 Python，目前在初、中级。两边放在一起做。
+              设计、影像、程序和人工智能分开放。点开一项，是我对这个工具的熟悉程度和认识。
             </p>
             <p class="mt-8" data-rise>
               <a class="folio-back" href="mailto:gusstone0729@gmail.com">gusstone0729@gmail.com</a>
@@ -63,13 +64,7 @@ import { gatePassword } from "../data/gate";
           </figure>
         </header>
 
-        <section class="shell folio-stack" aria-label="技术栈">
-          <h2 class="sr-only">技术栈</h2>
-          <ul>
-            {folioStack.map((name) => <li>{name}</li>)}
-          </ul>
-          <p>设计是本行。程序在初、中级，用来把稿子做成能跑的东西。</p>
-        </section>
+        <ToolBench />
 
         <section class="shell folio-works" aria-labelledby="works-title">
           <div class="folio-works-head">
