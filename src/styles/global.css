@@ -21,14 +21,9 @@ body {
   margin: 0;
   min-height: 100%;
   background-color: var(--color-paper);
-  background-image: linear-gradient(
-    90deg,
-    transparent 0,
-    transparent 2.2rem,
-    rgb(122 47 36 / 0.2) 2.2rem,
-    rgb(122 47 36 / 0.2) 2.28rem,
-    transparent 2.28rem
-  );
+  background-image:
+    radial-gradient(980px 520px at 100% -8%, rgb(122 47 36 / 0.07), transparent 58%),
+    radial-gradient(720px 420px at -12% 110%, rgb(28 25 21 / 0.045), transparent 52%);
   font-family: var(--font-serif);
   font-weight: 460;
   font-optical-sizing: auto;
@@ -64,9 +59,8 @@ body {
 }
 
 .shell {
-  width: min(76rem, calc(100% - 2.75rem));
+  width: min(72rem, calc(100% - 3rem));
   margin-inline: auto;
-  padding-left: 1.35rem;
 }
 
 .column {
@@ -95,7 +89,7 @@ body {
 }
 
 .nav-link[aria-current="page"] {
-  box-shadow: inset 0 -1px 0 var(--color-mark);
+  color: var(--color-mark);
 }
 
 .brand {
@@ -211,10 +205,12 @@ article li {
 
 .home-title {
   margin: 0;
-  font-size: clamp(2.7rem, 6.4vw, 4.8rem);
-  font-weight: 650;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-family: Fraunces, "Noto Serif SC", var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: clamp(3.1rem, 7vw, 5.6rem);
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
 }
 
 .home-title-zh {
@@ -224,14 +220,16 @@ article li {
 
 .home-hero {
   display: grid;
-  gap: 2.5rem;
-  align-items: center;
-  padding-top: 3.5rem;
-  padding-bottom: 1rem;
+  gap: 2.2rem;
+  align-items: end;
+  padding-top: 3.2rem;
+  padding-bottom: 0.4rem;
 }
 
 .graph-slot {
   min-height: 28rem;
+  border-top: 1px solid var(--color-line);
+  padding-top: 1rem;
 }
 
 .graph-slot-flow {
@@ -287,14 +285,55 @@ article li {
 }
 
 @media (min-width: 960px) {
+  body {
+    padding-left: 9.5rem;
+  }
+
+  .nav {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 9.5rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--color-line);
+    background: rgb(244 240 230 / 0.92);
+  }
+
+  .nav .shell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 1.5rem 1rem 1.6rem 1.2rem;
+  }
+
+  .nav .brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-family: Fraunces, "Noto Serif SC", var(--font-serif);
+    font-weight: 560;
+  }
+
+  .nav nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
   .home-hero {
-    grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
-    min-height: calc(100svh - 5rem);
-    padding-top: 0;
+    padding-top: 4.4rem;
+    min-height: calc(100svh - 6rem);
   }
 
   .chapter {
     margin-top: 7.5rem;
+  }
+
+  .shell.flex {
+    min-height: 100svh;
   }
 }
 
@@ -304,8 +343,7 @@ article li {
   }
 
   .shell {
-    width: min(76rem, calc(100% - 2.2rem));
-    padding-left: 0;
+    width: min(72rem, calc(100% - 2rem));
   }
 }
 
@@ -329,15 +367,22 @@ html.motion-off [data-rule] {
   border-bottom-color: #2c2823;
 }
 
+@media (min-width: 960px) {
+  .nav-dark {
+    background: rgb(18 17 15 / 0.94);
+    border-right-color: #2c2823;
+  }
+}
+
 .nav-dark .nav-link {
   color: #f4f0e6;
 }
 
 body.folio {
   color-scheme: dark;
-  background: #12110f;
+  background-color: #12110f;
+  background-image: radial-gradient(820px 460px at 100% -10%, rgb(122 47 36 / 0.2), transparent 55%);
   color: #f4f0e6;
-  background-image: none;
 }
 
 .folio-kicker {
@@ -349,11 +394,13 @@ body.folio {
 }
 
 .folio-name {
-  margin: 0.35rem 0 0;
-  font-size: clamp(4.2rem, 14vw, 9.5rem);
-  font-weight: 650;
-  letter-spacing: -0.055em;
-  line-height: 0.84;
+  margin: 0.4rem 0 0;
+  font-family: Fraunces, "Noto Serif SC", var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: clamp(3.4rem, 8vw, 6.4rem);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
 }
 
 .folio-role {
@@ -492,7 +539,10 @@ body.folio {
 }
 
 .tool-group h3 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-family: Fraunces, "Noto Serif SC", var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 560;
   letter-spacing: -0.03em;
 }
 
@@ -527,39 +577,21 @@ body.folio {
   position: relative;
   display: grid;
   place-items: center;
-  width: 6.2rem;
-  height: 6.3rem;
-  perspective: 880px;
-}
-
-.tool-stage::before {
-  content: "";
-  position: absolute;
-  bottom: 0.55rem;
-  width: 3.1rem;
-  height: 0.42rem;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.55);
-  filter: blur(5px);
+  width: 5.4rem;
+  height: 5.4rem;
 }
 
 .tool-body {
   position: relative;
-  width: 4.5rem;
-  height: 4.5rem;
+  width: 4.35rem;
+  height: 4.35rem;
   border-radius: 1.05rem;
-  transform: rotateX(14deg) rotateY(-12deg);
-  transform-style: preserve-3d;
-  animation: tool-tilt 9s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -1.3s);
+  transition: transform 480ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.tool-ply {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(145deg, #2a261f 0%, #141210 30%, #080706 100%);
-  transform: translateZ(calc(var(--z) * -1.35px));
+.tool-hit:hover .tool-body,
+.tool-hit:focus-visible .tool-body {
+  transform: translateY(-4px);
 }
 
 .tool-slab {
@@ -569,10 +601,9 @@ body.folio {
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  transform: translateZ(0.6px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.38),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 14px 22px -16px rgb(0 0 0 / 0.85);
 }
 
 .tool-rim {
@@ -584,13 +615,12 @@ body.folio {
   padding: 1.5px;
   pointer-events: none;
   opacity: 0;
-  transform: translateZ(2px);
   background: conic-gradient(
     from var(--spin),
-    transparent 0 72%,
-    rgba(255, 255, 255, 0.96) 84%,
-    color-mix(in srgb, var(--edge) 65%, white) 89%,
-    transparent 96%
+    transparent 0 70%,
+    rgb(255 255 255 / 0.95) 84%,
+    color-mix(in srgb, var(--edge) 55%, white) 90%,
+    transparent 97%
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -603,8 +633,7 @@ body.folio {
 }
 
 .tool-card.is-open .tool-body {
-  animation: none;
-  transform: rotateX(14deg) rotateY(-11deg);
+  transform: none;
 }
 
 .tool-card.is-open .tool-rim {
@@ -634,7 +663,9 @@ body.folio {
 .tool-note {
   grid-column: 2;
   max-width: 38rem;
-  padding-top: 0.35rem;
+  margin-top: 0.35rem;
+  padding: 0.15rem 0 0.15rem 1.1rem;
+  border-left: 1px solid #3a342c;
 }
 
 .tool-note p {
@@ -663,16 +694,6 @@ body.folio {
   initial-value: 0deg;
 }
 
-@keyframes tool-tilt {
-  0%,
-  100% {
-    transform: rotateX(12deg) rotateY(-13deg);
-  }
-  50% {
-    transform: rotateX(15deg) rotateY(-9deg) translateY(-1.5px);
-  }
-}
-
 @keyframes tool-sheen {
   to {
     --spin: 360deg;
@@ -683,6 +704,7 @@ body.folio {
   .tool-body,
   .tool-card.is-open .tool-rim {
     animation: none;
+    transition: none;
   }
 }
 
@@ -728,9 +750,12 @@ body.folio {
 }
 
 .folio-works h3 {
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  letter-spacing: -0.04em;
-  line-height: 1;
+  font-family: Fraunces, "Noto Serif SC", var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
 }
 
 .folio-tool {
@@ -747,10 +772,21 @@ body.folio {
   border-top: 1px solid #2c2823;
 }
 
+.manuscript a {
+  color: var(--color-mark);
+  text-underline-offset: 0.18em;
+}
+
+.manuscript a:hover {
+  color: var(--color-ink);
+}
+
 .manuscript h1,
 .manuscript h2,
 .manuscript h3 {
-  font-weight: 650;
+  font-family: Fraunces, "Noto Serif SC", var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 560;
   line-height: 1.25;
 }
 
@@ -813,8 +849,9 @@ body.folio {
 
 @media (min-width: 900px) {
   .folio-hero {
-    grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
-    min-height: calc(100svh - 5rem);
+    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.72fr);
+    min-height: calc(100svh - 2rem);
+    align-items: center;
   }
 
   .folio-works li {
