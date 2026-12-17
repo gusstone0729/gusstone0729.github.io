@@ -527,46 +527,89 @@ body.folio {
   position: relative;
   display: grid;
   place-items: center;
-  width: 6.4rem;
-  height: 6.4rem;
-  perspective: 700px;
+  width: 6.2rem;
+  height: 6.3rem;
+  perspective: 880px;
+}
+
+.tool-stage::before {
+  content: "";
+  position: absolute;
+  bottom: 0.55rem;
+  width: 3.1rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  filter: blur(5px);
+}
+
+.tool-body {
+  position: relative;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 1.05rem;
+  transform: rotateX(14deg) rotateY(-12deg);
+  transform-style: preserve-3d;
+  animation: tool-tilt 9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.3s);
+}
+
+.tool-ply {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(145deg, #2a261f 0%, #141210 30%, #080706 100%);
+  transform: translateZ(calc(var(--z) * -1.35px));
 }
 
 .tool-slab {
   position: relative;
   z-index: 1;
-  width: 4.6rem;
-  height: 4.6rem;
-  border-radius: 1.05rem;
-  transform: rotateX(14deg) rotateY(-18deg);
-  transform-style: preserve-3d;
-  animation: tool-tilt 5.2s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.7s);
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform: translateZ(0.6px);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.28) inset,
-    0 12px 0 var(--edge),
-    0 18px 22px rgba(0, 0, 0, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
 }
 
-.tool-glow {
+.tool-rim {
+  --spin: 0deg;
   position: absolute;
-  z-index: 0;
-  width: 5.15rem;
-  height: 5.15rem;
-  border-radius: 1.25rem;
+  inset: -1px;
+  z-index: 2;
+  border-radius: calc(1.05rem + 1px);
+  padding: 1.5px;
+  pointer-events: none;
   opacity: 0;
-  background: conic-gradient(from 0deg, transparent 0 62%, #fff 78%, var(--edge) 86%, transparent 96%);
-  filter: blur(7px);
+  transform: translateZ(2px);
+  background: conic-gradient(
+    from var(--spin),
+    transparent 0 72%,
+    rgba(255, 255, 255, 0.96) 84%,
+    color-mix(in srgb, var(--edge) 65%, white) 89%,
+    transparent 96%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
-.tool-card.is-open .tool-glow {
-  opacity: 0.95;
-  animation: tool-spin 1.35s linear infinite;
-}
-
-.tool-card.is-open .tool-slab {
+.tool-card.is-open .tool-body {
   animation: none;
-  transform: rotateX(8deg) rotateY(-10deg) translateZ(8px);
+  transform: rotateX(14deg) rotateY(-11deg);
+}
+
+.tool-card.is-open .tool-rim {
+  opacity: 1;
+  animation: tool-sheen 2.6s linear infinite;
 }
 
 .tool-card.is-open .tool-hit {
@@ -614,25 +657,31 @@ body.folio {
   margin-top: 0;
 }
 
+@property --spin {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 @keyframes tool-tilt {
   0%,
   100% {
-    transform: rotateX(12deg) rotateY(-18deg);
+    transform: rotateX(12deg) rotateY(-13deg);
   }
   50% {
-    transform: rotateX(18deg) rotateY(16deg) translateY(-3px);
+    transform: rotateX(15deg) rotateY(-9deg) translateY(-1.5px);
   }
 }
 
-@keyframes tool-spin {
+@keyframes tool-sheen {
   to {
-    transform: rotate(1turn);
+    --spin: 360deg;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tool-slab,
-  .tool-card.is-open .tool-glow {
+  .tool-body,
+  .tool-card.is-open .tool-rim {
     animation: none;
   }
 }
