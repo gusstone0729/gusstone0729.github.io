@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "frontend-design": {
+      "commit": "82d2921c52370f23f29086de81ccfb600939c037",
+      "computedHash": "c57bca9e5e9c7f20a6648904f89ff31019b7b33903a0369c78f43d9419d788ba",
+      "installMode": "copy",
+      "skillPath": ".agents/skills/frontend-design/SKILL.md",
+      "source": "poteto/noodle",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
