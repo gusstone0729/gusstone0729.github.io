@@ -24,5 +24,3 @@ export const folioWorks = [
     summary: "把一叠散文件收成目录，标出缺了的序号。",
   },
 ];
-
-export const folioStack = ["Adobe", "Blender", "Figma", "Python"];

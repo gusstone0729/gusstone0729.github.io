@@ -1,0 +1,59 @@
+---
+import { toolGroups } from "../data/tools";
+---
+
+<section class="tool-bench shell" aria-labelledby="tools-title">
+  <div class="tool-bench-head">
+    <h2 id="tools-title">工具</h2>
+    <p>分成四类。点一个图标，看我对它的熟悉程度和认识。</p>
+  </div>
+  {
+    toolGroups.map((group) => (
+      <section class="tool-group" aria-labelledby={`group-${group.id}`}>
+        <header>
+          <h3 id={`group-${group.id}`}>{group.title}</h3>
+          <p>{group.note}</p>
+        </header>
+        <ul class="tool-grid">
+          {group.tools.map((tool, index) => (
+            <li class="tool-card" style={`--edge:${tool.edge};--i:${index}`}>
+              <button type="button" class="tool-hit" aria-expanded="false">
+                <span class="tool-stage">
+                  <span class="tool-glow" aria-hidden="true" />
+                  <img class="tool-slab" src={tool.icon} alt="" width="84" height="84" />
+                </span>
+                <span class="tool-name">{tool.name}</span>
+              </button>
+              <div class="tool-note" hidden>
+                <p class="tool-kicker">熟悉程度</p>
+                <p>{tool.level}</p>
+                <p class="tool-kicker">认识</p>
+                <p>{tool.sense}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</section>
+
+<script>
+  const cards = document.querySelectorAll<HTMLElement>(".tool-card");
+
+  function setOpen(card: HTMLElement, open: boolean) {
+    card.classList.toggle("is-open", open);
+    const button = card.querySelector("button");
+    const note = card.querySelector<HTMLElement>(".tool-note");
+    button?.setAttribute("aria-expanded", open ? "true" : "false");
+    if (note) note.hidden = !open;
+  }
+
+  cards.forEach((card) => {
+    card.querySelector("button")?.addEventListener("click", () => {
+      const open = card.classList.contains("is-open");
+      cards.forEach((other) => setOpen(other, false));
+      if (!open) setOpen(card, true);
+    });
+  });
+</script>
