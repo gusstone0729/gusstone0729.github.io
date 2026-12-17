@@ -5,7 +5,7 @@ interface Props {
   title?: string;
   description?: string;
   lang?: "zh-Hans" | "en";
-  theme?: "paper" | "folio";
+  theme?: "paper" | "folio" | "ink";
   noindex?: boolean;
   alternate?: boolean;
 }
@@ -49,7 +49,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="author" content="Gus Stone" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content={theme === "folio" ? "#12110f" : "#f4f0e6"} />
+    <meta name="theme-color" content={theme === "paper" ? "#f4f0e6" : "#14110e"} />
     <link rel="canonical" href={canonical} />
     {
       alternate && theme !== "folio" && (
@@ -85,7 +85,7 @@ const jsonLd = {
       });
     </script>
   </head>
-  <body class={theme === "folio" ? "folio" : undefined}>
+  <body class={theme === "paper" ? undefined : theme}>
     <a class="skip" href="#content">{lang === "zh-Hans" ? "跳到正文" : "Skip to content"}</a>
     <slot />
     <script>

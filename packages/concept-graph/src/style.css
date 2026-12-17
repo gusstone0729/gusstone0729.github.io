@@ -163,3 +163,47 @@
   color: #5e584e;
   font-size: 0.9rem;
 }
+
+.cg-ink .cg-hint,
+.cg-ink .cg-status {
+  color: rgb(246 241 230 / 0.68);
+}
+
+.cg-ink .cg-flow {
+  border-color: rgb(228 200 138 / 0.32);
+  background: #100e0c;
+}
+
+.cg-ink .cg-card {
+  background: #241f1a;
+  border-color: rgb(244 239 228 / 0.72);
+  color: #f6f1e6;
+  box-shadow: 0 0 0 1px rgb(20 17 14 / 0.4);
+}
+
+.cg-ink .cg-card p {
+  color: rgb(246 241 230 / 0.7);
+}
+
+.cg-ink .cg-card.is-on {
+  border-color: #e4c88a;
+}
+
+.cg-ink .cg-card .react-flow__handle {
+  background: #f4efe4;
+}
+
+.cg-ink .react-flow__controls-button {
+  background: #241f1a;
+  border-bottom-color: rgb(228 200 138 / 0.28);
+  fill: #f6f1e6;
+}
+
+.cg-ink .react-flow__controls-button:hover {
+  background: #322c26;
+}
+
+.cg-ink .react-flow__attribution {
+  background: transparent;
+  color: rgb(246 241 230 / 0.45);
+}

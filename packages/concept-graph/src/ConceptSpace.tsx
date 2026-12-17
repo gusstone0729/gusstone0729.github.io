@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import type { ConceptGraphData, Locale } from "./types";
+import { inkLine } from "./ink";
+import type { ConceptGraphData, GraphTone, Locale } from "./types";
 import { ui } from "./ui";
 import { Detail } from "./Detail";
 
@@ -13,11 +14,13 @@ export function ConceptSpace({
   locale,
   picks = true,
   detail = true,
+  tone = "paper",
 }: {
   data: ConceptGraphData;
   locale: Locale;
   picks?: boolean;
   detail?: boolean;
+  tone?: GraphTone;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(data.nodes[0]?.id ?? "");
@@ -42,7 +45,7 @@ export function ConceptSpace({
 
     for (const item of data.nodes) {
       const geometry = new THREE.SphereGeometry(0.12, 24, 16);
-      const material = new THREE.MeshBasicMaterial({ color: "#1c1915" });
+      const material = new THREE.MeshBasicMaterial({ color: tone === "ink" ? "#f4efe4" : "#1c1915" });
       geometries.push(geometry);
       materials.push(material);
       const mesh = new THREE.Mesh(geometry, material);
@@ -61,9 +64,9 @@ export function ConceptSpace({
       const direction = new THREE.Vector3().subVectors(end, start);
       const length = direction.length();
       if (length < 0.001) continue;
-      const radius = Math.max(0.01, edge.weight * 0.006);
+      const radius = Math.max(tone === "ink" ? 0.016 : 0.01, edge.weight * (tone === "ink" ? 0.008 : 0.006));
       const geometry = new THREE.CylinderGeometry(radius, radius, length, 8);
-      const material = new THREE.MeshBasicMaterial({ color: edge.color });
+      const material = new THREE.MeshBasicMaterial({ color: tone === "ink" ? inkLine(edge.color) : edge.color });
       geometries.push(geometry);
       materials.push(material);
       const mesh = new THREE.Mesh(geometry, material);
@@ -94,7 +97,7 @@ export function ConceptSpace({
       for (const [id, mesh] of meshes) {
         const material = mesh.material as THREE.MeshBasicMaterial;
         const active = id === selectedRef.current;
-        material.color.set(active ? "#7a2f24" : "#1c1915");
+        material.color.set(active ? (tone === "ink" ? "#e4c88a" : "#7a2f24") : tone === "ink" ? "#f4efe4" : "#1c1915");
         mesh.scale.setScalar(active ? 1.55 : 1);
       }
     };
@@ -176,7 +179,7 @@ export function ConceptSpace({
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [data]);
+  }, [data, tone]);
 
   return (
     <div className="cg-shell">

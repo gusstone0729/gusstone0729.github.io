@@ -10,9 +10,9 @@ const opening = readmeOpening(source);
 const html = pageBody(renderMarkdown(homeManuscript(source), "README.md", "zh"), opening.lead);
 ---
 
-<Base title={opening.title} description={opening.lead}>
+<Base theme="ink" title={opening.title} description={opening.lead}>
   <div class="relative z-10">
-    <Nav locale="zh" current="home" />
+    <Nav locale="zh" current="home" tone="dark" />
     <main id="content" class="home" tabindex="-1">
       <header class="home-stage">
         <div class="home-plate">
@@ -24,7 +24,7 @@ const html = pageBody(renderMarkdown(homeManuscript(source), "README.md", "zh"),
           <div class="home-orbit" data-rise>
             <div class="home-ring" aria-hidden="true"></div>
             <div class="home-ring home-ring-inner" aria-hidden="true"></div>
-            <ConceptGraph client:only="react" source="/graph.json" locale="zh" variant="space" picks={false} detail={false} />
+            <ConceptGraph client:only="react" source="/graph.json" locale="zh" variant="space" picks={false} detail={false} tone="ink" />
           </div>
         </div>
       </header>
@@ -39,7 +39,7 @@ const html = pageBody(renderMarkdown(homeManuscript(source), "README.md", "zh"),
               每个点里是一条信息，线从一点指向另一点。粗细是关系权重，颜色写在数据里。现在读的是站点上的一份 JSON。以后把地址换成后端接口，同一套组件会改读那一份。
             </p>
             <div class="home-flow">
-              <ConceptGraph client:only="react" source="/graph.json" locale="zh" variant="flow" detail={false} />
+              <ConceptGraph client:only="react" source="/graph.json" locale="zh" variant="flow" detail={false} tone="ink" />
             </div>
           </div>
         </section>

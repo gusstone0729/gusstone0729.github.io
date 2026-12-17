@@ -5,6 +5,7 @@ export type {
   ConceptField,
   ConceptGraphData,
   ConceptNodeData,
+  GraphTone,
   GraphVariant,
   Locale,
   Localized,
