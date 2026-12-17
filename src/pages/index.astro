@@ -13,27 +13,32 @@ const html = pageBody(renderMarkdown(homeManuscript(source), "README.md", "zh"),
 <Base title={opening.title} description={opening.lead}>
   <div class="relative z-10">
     <Nav locale="zh" current="home" />
-    <main id="content" tabindex="-1">
-      <header class="shell home-hero">
-        <div>
-          <h1 class="home-title home-title-zh" data-rise>{opening.title}</h1>
-          <p class="mt-6 max-w-[36rem] text-[1.08rem]" data-rise>{opening.lead}</p>
-        </div>
-        <div class="graph-slot" data-rise>
-          <ConceptGraph client:only="react" source="/graph.json" locale="zh" variant="space" picks={false} detail={false} />
+    <main id="content" class="home" tabindex="-1">
+      <header class="home-stage">
+        <div class="home-plate">
+          <div class="home-corners" aria-hidden="true"></div>
+          <div class="home-copy">
+            <h1 class="home-title home-title-zh" data-rise>{opening.title}</h1>
+            <p class="home-lead" data-rise>{opening.lead}</p>
+          </div>
+          <div class="home-orbit" data-rise>
+            <div class="home-ring" aria-hidden="true"></div>
+            <div class="home-ring home-ring-inner" aria-hidden="true"></div>
+            <ConceptGraph client:only="react" source="/graph.json" locale="zh" variant="space" picks={false} detail={false} />
+          </div>
         </div>
       </header>
 
-      <div class="shell">
+      <div class="shell home-read">
         <article class="column manuscript" set:html={html} />
-        <section id="chain" class="chapter scroll-mt-28">
+        <section id="chain" class="chapter home-chain scroll-mt-28">
           <div data-reveal>
-            <div class="rule" data-rule></div>
-            <h2 class="text-[1.35rem] font-[650]">网链</h2>
-            <p class="mt-6 max-w-[40rem] text-[1.05rem]">
+            <div class="home-ornament" data-rule></div>
+            <h2>网链</h2>
+            <p>
               每个点里是一条信息，线从一点指向另一点。粗细是关系权重，颜色写在数据里。现在读的是站点上的一份 JSON。以后把地址换成后端接口，同一套组件会改读那一份。
             </p>
-            <div class="graph-slot graph-slot-flow mt-8">
+            <div class="home-flow">
               <ConceptGraph client:only="react" source="/graph.json" locale="zh" variant="flow" detail={false} />
             </div>
           </div>
