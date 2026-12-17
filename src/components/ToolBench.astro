@@ -19,8 +19,15 @@ import { toolGroups } from "../data/tools";
             <li class="tool-card" style={`--edge:${tool.edge};--i:${index}`}>
               <button type="button" class="tool-hit" aria-expanded="false">
                 <span class="tool-stage">
-                  <span class="tool-glow" aria-hidden="true" />
-                  <img class="tool-slab" src={tool.icon} alt="" width="84" height="84" />
+                  <span class="tool-body">
+                    {
+                      Array.from({ length: 6 }, (_, layer) => (
+                        <span class="tool-ply" style={`--z:${layer + 1}`} aria-hidden="true" />
+                      ))
+                    }
+                    <img class="tool-slab" src={tool.icon} alt="" width="84" height="84" />
+                    <span class="tool-rim" aria-hidden="true" />
+                  </span>
                 </span>
                 <span class="tool-name">{tool.name}</span>
               </button>
