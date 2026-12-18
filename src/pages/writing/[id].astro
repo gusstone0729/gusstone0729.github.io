@@ -27,12 +27,13 @@ const html = renderManuscript(chapter.file, "zh");
 ---
 
 <Base
+  theme="ink"
   title={chapter.title}
   description={`${chapter.title}。《信息抽象理论》正文。`}
   alternate={false}
 >
   <div class="relative z-10">
-    <Nav locale="zh" current="writing" />
+    <Nav locale="zh" current="writing" tone="dark" />
     <main id="content" tabindex="-1">
       <div class="shell">
         <article class="column-wide pt-16">

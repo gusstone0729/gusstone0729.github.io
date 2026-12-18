@@ -460,8 +460,13 @@ body.ink .text-link:hover {
 }
 
 body.ink .manuscript hr,
-body.ink .colophon {
+body.ink .colophon,
+body.ink .manuscript-pager {
   border-color: rgb(228 200 138 / 0.28);
+}
+
+body.ink .rule {
+  background: rgb(228 200 138 / 0.45);
 }
 
 body.ink .colophon {
