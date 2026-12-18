@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ConceptFlow } from "./ConceptFlow";
 import { ConceptSpace } from "./ConceptSpace";
 import { loadGraph } from "./load";
-import type { ConceptGraphData, GraphVariant, Locale } from "./types";
+import type { ConceptGraphData, GraphTone, GraphVariant, Locale } from "./types";
 import { ui } from "./ui";
 import "./style.css";
 
@@ -12,12 +12,14 @@ export function ConceptGraph({
   variant,
   picks = true,
   detail = true,
+  tone = "paper",
 }: {
   source: string | ConceptGraphData;
   locale: Locale;
   variant: GraphVariant;
   picks?: boolean;
   detail?: boolean;
+  tone?: GraphTone;
 }) {
   const [data, setData] = useState<ConceptGraphData | null>(typeof source === "string" ? null : source);
   const [failed, setFailed] = useState(false);
@@ -48,8 +50,8 @@ export function ConceptGraph({
   if (failed) return <p className="cg-status">{copy.error}</p>;
   if (!data) return <p className="cg-status">{copy.loading}</p>;
   return variant === "flow" ? (
-    <ConceptFlow data={data} locale={locale} picks={picks} detail={detail} />
+    <ConceptFlow data={data} locale={locale} picks={picks} detail={detail} tone={tone} />
   ) : (
-    <ConceptSpace data={data} locale={locale} picks={picks} detail={detail} />
+    <ConceptSpace data={data} locale={locale} picks={picks} detail={detail} tone={tone} />
   );
 }

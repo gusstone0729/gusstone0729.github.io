@@ -10,9 +10,9 @@ const opening = readmeOpening(source);
 const html = pageBody(renderMarkdown(homeManuscript(source), "README.en.md", "en"), opening.lead);
 ---
 
-<Base lang="en" title={opening.title} description={opening.lead}>
+<Base lang="en" theme="ink" title={opening.title} description={opening.lead}>
   <div class="relative z-10">
-    <Nav locale="en" current="home" />
+    <Nav locale="en" current="home" tone="dark" />
     <main id="content" class="home" tabindex="-1">
       <header class="home-stage">
         <div class="home-plate">
@@ -24,7 +24,7 @@ const html = pageBody(renderMarkdown(homeManuscript(source), "README.en.md", "en
           <div class="home-orbit" data-rise>
             <div class="home-ring" aria-hidden="true"></div>
             <div class="home-ring home-ring-inner" aria-hidden="true"></div>
-            <ConceptGraph client:only="react" source="/graph.json" locale="en" variant="space" picks={false} detail={false} />
+            <ConceptGraph client:only="react" source="/graph.json" locale="en" variant="space" picks={false} detail={false} tone="ink" />
           </div>
         </div>
       </header>
@@ -39,7 +39,7 @@ const html = pageBody(renderMarkdown(homeManuscript(source), "README.en.md", "en
               Each point holds a piece of information, and each line runs from one point to another. Thickness is the relational weight, and color comes from the data. The page currently reads a JSON file on the site. Point the same component at a backend URL later, and it will read that instead.
             </p>
             <div class="home-flow">
-              <ConceptGraph client:only="react" source="/graph.json" locale="en" variant="flow" detail={false} />
+              <ConceptGraph client:only="react" source="/graph.json" locale="en" variant="flow" detail={false} tone="ink" />
             </div>
           </div>
         </section>

@@ -39,3 +39,5 @@ export type ConceptGraphData = {
 };
 
 export type GraphVariant = "space" | "flow";
+
+export type GraphTone = "paper" | "ink";

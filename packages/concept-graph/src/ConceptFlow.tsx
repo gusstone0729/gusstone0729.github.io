@@ -11,7 +11,8 @@ import {
   type NodeProps,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import type { ConceptGraphData, Locale } from "./types";
+import { inkLine } from "./ink";
+import type { ConceptGraphData, GraphTone, Locale } from "./types";
 import { textOf, ui } from "./ui";
 import { Detail } from "./Detail";
 
@@ -53,11 +54,13 @@ export function ConceptFlow({
   locale,
   picks = true,
   detail = true,
+  tone = "paper",
 }: {
   data: ConceptGraphData;
   locale: Locale;
   picks?: boolean;
   detail?: boolean;
+  tone?: GraphTone;
 }) {
   const [selected, setSelected] = useState(data.nodes[0]?.id ?? "");
   const copy = ui[locale];
@@ -92,18 +95,23 @@ export function ConceptFlow({
           source: edge.source,
           target: edge.target,
           ...handles,
-          style: { stroke: edge.color, strokeWidth: edge.weight },
-          markerEnd: { type: MarkerType.ArrowClosed, color: edge.color, width: 18, height: 18 },
+          style: { stroke: tone === "ink" ? inkLine(edge.color) : edge.color, strokeWidth: edge.weight },
+          markerEnd: {
+            type: MarkerType.ArrowClosed,
+            color: tone === "ink" ? inkLine(edge.color) : edge.color,
+            width: 18,
+            height: 18,
+          },
           label: edge.label ? textOf(edge.label, locale) : undefined,
         };
       }),
-    [data.edges, data.nodes, locale],
+    [data.edges, data.nodes, locale, tone],
   );
 
   if (!node) return <p className="cg-status">{copy.empty}</p>;
 
   return (
-    <div className="cg-shell">
+    <div className={tone === "ink" ? "cg-shell cg-ink" : "cg-shell"}>
       <p className="cg-hint">{detail ? copy.flow : copy.move}</p>
       <div className="cg-flow">
         <ReactFlow
@@ -118,7 +126,7 @@ export function ConceptFlow({
           elementsSelectable
           onNodeClick={(_event, item) => setSelected(item.id)}
         >
-          <Background color="#d8d0c2" gap={28} size={1} />
+          <Background color={tone === "ink" ? "#4a4338" : "#d8d0c2"} gap={28} size={1} />
           <Controls showInteractive={false} />
         </ReactFlow>
       </div>
