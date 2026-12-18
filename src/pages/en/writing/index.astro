@@ -9,11 +9,12 @@ const html = renderManuscript("en/index.md", "en");
 
 <Base
   lang="en"
+  theme="ink"
   title="Contents"
   description="The English table of contents for Theory of Information Abstraction. Chapter texts are still being translated."
 >
   <div class="relative z-10">
-    <Nav locale="en" current="writing" />
+    <Nav locale="en" current="writing" tone="dark" />
     <main id="content" tabindex="-1">
       <div class="shell">
         <article class="column-wide manuscript pt-16" set:html={html} />

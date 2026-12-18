@@ -9,9 +9,9 @@ const linked = linkedChapterHrefs(html);
 const extra = listChapters("zh").filter((chapter) => !linked.has(chapter.href));
 ---
 
-<Base title="目录" description="《信息抽象理论》的中文目录。正文就在这个网站上。">
+<Base theme="ink" title="目录" description="《信息抽象理论》的中文目录。正文就在这个网站上。">
   <div class="relative z-10">
-    <Nav locale="zh" current="writing" />
+    <Nav locale="zh" current="writing" tone="dark" />
     <main id="content" tabindex="-1">
       <div class="shell">
         <article class="column-wide manuscript pt-16" set:html={html} />

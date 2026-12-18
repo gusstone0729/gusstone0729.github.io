@@ -7,9 +7,9 @@ import { renderManuscript } from "../../lib/manuscript";
 const html = renderManuscript("LICENSE_NOTES.md", "zh");
 ---
 
-<Base title="授权说明" description="《信息抽象理论》的授权说明。">
+<Base theme="ink" title="授权说明" description="《信息抽象理论》的授权说明。">
   <div class="relative z-10">
-    <Nav locale="zh" current="writing" />
+    <Nav locale="zh" current="writing" tone="dark" />
     <main id="content" tabindex="-1">
       <div class="shell">
         <article class="column-wide manuscript pt-16" set:html={html} />
