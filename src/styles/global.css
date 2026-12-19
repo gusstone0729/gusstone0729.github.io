@@ -68,7 +68,8 @@ body {
 }
 
 .column-wide {
-  width: min(44rem, 100%);
+  width: min(56rem, 100%);
+  margin-inline: auto;
 }
 
 .nav {
@@ -171,6 +172,15 @@ article li {
   line-break: strict;
 }
 
+html[lang="zh-Hans"] .home-title,
+html[lang="zh-Hans"] .home-lead,
+html[lang="zh-Hans"] .manuscript,
+html[lang="zh-Hans"] .home-chain,
+html[lang="zh-Hans"] .colophon {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 .chapter {
   margin-top: 5.5rem;
 }
@@ -216,6 +226,7 @@ article li {
 .home-title-zh {
   letter-spacing: 0;
   line-height: 1.16;
+  text-wrap: balance;
 }
 
 .home-stage {
@@ -294,7 +305,7 @@ article li {
 }
 
 .home-lead {
-  max-width: 34rem;
+  max-width: none;
   margin: 1.35rem 0 0;
   color: rgb(246 241 230 / 0.78);
   font-size: 1.08rem;
@@ -348,8 +359,10 @@ article li {
   padding-top: 4.2rem;
 }
 
-.home-read .column {
-  width: min(42rem, 100%);
+.home-read .column,
+.home-read .colophon {
+  width: min(56rem, 100%);
+  margin-inline: auto;
 }
 
 .home-read .manuscript::before {
@@ -374,9 +387,19 @@ article li {
   line-height: 1.15;
 }
 
+.home-chain h2,
 .home-chain p {
-  max-width: 40rem;
-  margin: 1.15rem 0 0;
+  width: min(56rem, 100%);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-ornament {
+  margin-left: max(0px, calc((100% - 56rem) / 2));
+}
+
+.home-chain p {
+  margin-top: 1.15rem;
   font-size: 1.05rem;
 }
 
@@ -590,7 +613,6 @@ body.ink .home-ornament {
   }
 
   .home-plate {
-    grid-template-columns: minmax(0, 0.92fr) minmax(18rem, 1.08fr);
     align-items: center;
     gap: 1.2rem;
     min-height: calc(100svh - 2.4rem);
@@ -603,6 +625,12 @@ body.ink .home-ornament {
 
   .shell.flex {
     min-height: 100svh;
+  }
+}
+
+@media (min-width: 1240px) {
+  .home-plate {
+    grid-template-columns: minmax(28rem, 1.35fr) minmax(16rem, 0.78fr);
   }
 }
 
